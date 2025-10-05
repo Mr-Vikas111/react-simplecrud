@@ -1,0 +1,29 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "stuname": "vikash",
+      "email": "vikash@gmail.com"
+    },
+    {
+      "id": "2",
+      "stuname": "vishal",
+      "email": "vishal@gmail.com"
+    },
+    {
+      "id": "3",
+      "stuname": "ram",
+      "email": "ram@gmail.com"
+    },
+    {
+      "id": "cd36",
+      "stuname": "vikash",
+      "email": "minj@gmail.com"
+    },
+    {
+      "id": "7ffd",
+      "stuname": "rohan",
+      "email": "rohan@gmail.com"
+    }
+  ]
+}
