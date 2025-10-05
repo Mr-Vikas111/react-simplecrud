@@ -2,6 +2,7 @@ import { Typography,Grid, Box, TextField, Button } from  '@mui/material';
 import {  deepPurple, green } from '@mui/material/colors';
 import { makeStyles } from '@mui/styles';
 import { useState, useEffect } from "react";
+import { useNavigate, useParams } from 'react-router-dom';
 import axios from "axios";
 
   const useStyles = makeStyles({
@@ -18,10 +19,43 @@ import axios from "axios";
 
 export const Edit = () => {
   const classes = useStyles();
+  const {id} = useParams();
+  const navigate = useNavigate();
   const [student, setStudent] = useState({
     stuname: "",
     email: ""
   });
+
+  useEffect(() =>{
+    async function getStudent(){
+      try {
+        const student = await axios.get(`http://localhost:3333/students/${id}`)
+        
+        setStudent(student.data);
+      } catch (error) {
+        console.log("something went wrong !!!");
+      }
+    }
+    getStudent();
+
+  },[])
+  async function onFormSubmit(e){
+      e.preventDefault();
+      try{    
+        await axios.put(`http://localhost:3333/students/${id}`,student)
+  
+      } catch (error){
+        console.log("something went wrong");
+      }
+    }
+  
+    function onTextchange(e) {
+      setStudent({
+        ...student,
+        [e.target.name]:e.target.value
+      })
+    }
+  
   return (
    <>
    <Box textAlign="center" p={2} className={classes.headingColor} mb={2}>
@@ -36,21 +70,23 @@ export const Edit = () => {
      <form>
       <Grid container spacing={2}>
        <Grid item xs={12} sm={6}>
-        <TextField autoComplete="id" name="id" variant="outlined" required fullWidth id="id" label="ID" autoFocus disabled />
+        <TextField autoComplete="id" name="id" variant="outlined" required fullWidth id="id" value= {id} label="ID" autoFocus disabled />
        </Grid>
        <Grid item xs={12} sm={6}>
-        <TextField autoComplete="stuname" name="stuname" variant="outlined" required fullWidth id="stuname" label="Name" />
+        <TextField autoComplete="stuname" name="stuname" variant="outlined" required fullWidth id="stuname" value= {student.stuname} onChange={e=> onTextchange(e)} label="Name" />
        </Grid>
        <Grid item xs={12}>
-        <TextField autoComplete="email" name="email" variant="outlined" required fullWidth id="email" label="Email Address" />
+        <TextField autoComplete="email" name="email" variant="outlined" required fullWidth id="email" value= {student.email} onChange={e=> onTextchange(e)} label="Email Address" />
        </Grid>
       </Grid>
       <Box m={3}>
-       <Button type="button" variant="contained" color="primary" fullWidth> Update </Button>
+       <Button type="button" variant="contained" color="primary" onClick={e => onFormSubmit(e)} fullWidth> Update </Button>
       </Box>
      </form>
      <Box m={3} textAlign="center">
-      <Button variant="contained" color="primary" >Back to Home</Button>
+      <Button variant="contained" color="primary" onClick={()=>{
+        navigate("/")
+      }}>Back to Home</Button>
      </Box>
     </Grid>
    </Grid >

@@ -27,6 +27,9 @@ export const Home = () => {
     email: "",
   });
 
+  const [status,setStatus] = useState(false);
+
+
   function onTextFieldChange(e){
     setStudent({
       ...student,
@@ -39,9 +42,16 @@ export const Home = () => {
     e.preventDefault();
     try{    
       await axios.post("http://localhost:3333/students",student)
+      setStatus(true)
+
     } catch (error){
       console.log("something went wrong");
     }
+  }
+
+  // set home to call default all student list
+  if (status){
+    return <Home/>
   }
 
   return (

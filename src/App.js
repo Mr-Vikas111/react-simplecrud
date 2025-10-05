@@ -12,7 +12,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home/>} />
       <Route path="/view/:id" element={<View/>} />
-      <Route path="/edit/1" element={<Edit/>} />
+      <Route path="/edit/:id" element={<Edit/>} />
     </Routes>
    </BrowserRouter>
    </>
